@@ -1,0 +1,362 @@
+/* ==========================================================
+   ANALYTICS
+   ========================================================== */
+
+.analytics-container {
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 45px 30px 70px;
+}
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 32px;
+}
+
+.analytics-heading h2 {
+    margin: 6px 0 8px;
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.analytics-heading p {
+    margin: 0;
+    color: #687386;
+}
+
+
+/* ==========================================================
+   SUMMARY CARDS
+   ========================================================== */
+
+.analytics-stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.analytics-stat {
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(30, 45, 65, 0.06);
+}
+
+.analytics-stat span {
+    display: block;
+    color: #758094;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.analytics-stat strong {
+    display: block;
+    margin-top: 10px;
+    font-size: 30px;
+    color: #172033;
+}
+
+.analytics-stat small {
+    display: block;
+    margin-top: 7px;
+    color: #8a94a5;
+}
+
+
+/* ==========================================================
+   CHART CARD
+   ========================================================== */
+
+.chart-card {
+    background: #ffffff;
+    border: 1px solid #e7ebf0;
+    border-radius: 22px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 28px rgba(30, 45, 65, 0.06);
+}
+
+.chart-heading {
+    margin-bottom: 22px;
+}
+
+.chart-heading h2 {
+    margin: 6px 0;
+    font-size: 24px;
+}
+
+.chart-heading p {
+    margin: 0;
+    color: #788395;
+    font-size: 14px;
+}
+
+
+/* ==========================================================
+   SIMPLE BAR CHART
+   ========================================================== */
+
+.simple-chart {
+    display: flex;
+    width: 100%;
+    height: 350px;
+    overflow-x: auto;
+}
+
+.chart-y-axis {
+    width: 55px;
+    min-width: 55px;
+    height: 290px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-bottom: 35px;
+    box-sizing: border-box;
+}
+
+.chart-y-axis span {
+    font-size: 10px;
+    color: #8a94a5;
+    text-align: right;
+    padding-right: 10px;
+}
+
+
+.chart-area {
+    position: relative;
+    flex: 1;
+    min-width: 500px;
+    height: 290px;
+    border-bottom: 1px solid #dfe4ea;
+}
+
+
+.grid-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed #e4e8ed;
+}
+
+.line-1 {
+    top: 0;
+}
+
+.line-2 {
+    top: 25%;
+}
+
+.line-3 {
+    top: 50%;
+}
+
+.line-4 {
+    top: 75%;
+}
+
+.line-5 {
+    bottom: 0;
+}
+
+
+/* ==========================================================
+   BARS
+   ========================================================== */
+
+.bars {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 0;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    z-index: 2;
+}
+
+.bar-group {
+    height: 100%;
+    min-width: 35px;
+    flex: 1;
+    max-width: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-direction: column;
+}
+
+.bar {
+    width: 70%;
+    min-height: 3px;
+    border-radius: 7px 7px 0 0;
+    transition: height 0.6s ease;
+}
+
+.bar-label {
+    width: 70px;
+    margin-top: 10px;
+    font-size: 9px;
+    color: #7d8797;
+    text-align: center;
+    transform: rotate(-35deg);
+    transform-origin: top center;
+    white-space: nowrap;
+}
+
+
+/* ==========================================================
+   BAR TYPES
+   ========================================================== */
+
+.total-bar {
+    background: #687386;
+    opacity: 0.75;
+}
+
+.live-bar {
+    background: #2d8f5b;
+}
+
+.mortality-bar {
+    background: #d85b5b;
+}
+
+.eggs-bar {
+    background: #d99a36;
+}
+
+.feed-bar {
+    background: #5b7fc4;
+}
+
+
+/* ==========================================================
+   LEGEND
+   ========================================================== */
+
+.chart-legend {
+    display: flex;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #657083;
+    font-size: 13px;
+}
+
+.chart-legend i {
+    width: 12px;
+    height: 12px;
+    display: inline-block;
+    border-radius: 3px;
+}
+
+.legend-total {
+    background: #687386;
+}
+
+.legend-live {
+    background: #2d8f5b;
+}
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.analytics-footer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    background: #172033;
+    color: white;
+    border-radius: 22px;
+}
+
+.analytics-footer-card .section-label {
+    color: #aeb8c8;
+}
+
+.analytics-footer-card h2 {
+    margin: 6px 0;
+    font-size: 25px;
+}
+
+.analytics-footer-card p {
+    margin: 0;
+    color: #b8c1cf;
+}
+
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+
+@media (max-width: 1100px) {
+
+    .analytics-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+
+@media (max-width: 750px) {
+
+    .analytics-container {
+        padding: 30px 16px 50px;
+    }
+
+    .analytics-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .analytics-heading h2 {
+        font-size: 30px;
+    }
+
+    .analytics-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chart-card {
+        padding: 20px;
+    }
+
+    .simple-chart {
+        height: 320px;
+    }
+
+    .chart-area {
+        min-width: 650px;
+    }
+
+    .analytics-footer-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .analytics-stats {
+        grid-template-columns: 1fr;
+    }
+
+}

@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Farm Records | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=6">
+</head>
+
+<body>
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+
+            <img
+                src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                alt="Poultry Farm"
+                class="brand-image"
+            >
+
+            <div>
+                <h1>Poultry Farm</h1>
+                <span>Management System</span>
+            </div>
+
+        </div>
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('records') }}"
+               class="active">
+                Farm Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('chickens') }}">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('expenses') }}">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('income') }}">
+                Income
+            </a>
+
+            <a href="{{ url_for('profit_loss') }}">
+                Profit &amp; Loss
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-btn">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <!-- PAGE HEADING -->
+
+    <section class="dashboard-heading">
+
+        <div>
+
+            <span class="section-label">
+                FARM DATA
+            </span>
+
+            <h2>
+                Farm Records
+            </h2>
+
+            <p>
+                Search, filter and manage your daily
+                poultry farm records.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('daily_entry') }}"
+           class="primary-btn">
+            + Add Daily Entry
+        </a>
+
+    </section>
+
+
+    <!-- SEARCH & FILTER -->
+
+    <section class="records-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span class="section-label">
+                    RECORD FILTER
+                </span>
+
+                <h2>
+                    Search &amp; Filter
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <form method="GET"
+              action="{{ url_for('records') }}"
+              class="record-filter-form">
+
+            <div class="filter-field">
+
+                <label for="search">
+                    Search
+                </label>
+
+                <input
+                    type="text"
+                    id="search"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search date, chickens, mortality or eggs..."
+                >
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label for="from_date">
+                    From Date
+                </label>
+
+                <input
+                    type="date"
+                    id="from_date"
+                    name="from_date"
+                    value="{{ from_date }}"
+                >
+
+            </div>
+
+
+            <div class="filter-field">
+
+                <label for="to_date">
+                    To Date
+                </label>
+
+                <input
+                    type="date"
+                    id="to_date"
+                    name="to_date"
+                    value="{{ to_date }}"
+                >
+
+            </div>
+
+
+            <div class="filter-buttons">
+
+                <button type="submit"
+                        class="primary-btn">
+                    Search
+                </button>
+
+                <a href="{{ url_for('records') }}"
+                   class="view-btn">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- RECORDS TABLE -->
+
+    <section class="records-card">
+
+        <div class="card-heading">
+
+            <div>
+
+                <span class="section-label">
+                    DAILY PRODUCTION
+                </span>
+
+                <h2>
+                    Records
+                </h2>
+
+            </div>
+
+            <span class="record-count">
+                {{ records|length }} record{% if records|length != 1 %}s{% endif %}
+            </span>
+
+        </div>
+
+
+        {% if records %}
+
+        <div class="table-wrapper">
+
+            <table class="farm-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Total Chickens
+                        </th>
+
+                        <th>
+                            Mortality
+                        </th>
+
+                        <th>
+                            Live Chickens
+                        </th>
+
+                        <th>
+                            Feed (kg)
+                        </th>
+
+                        <th>
+                            Eggs
+                        </th>
+
+                        <th>
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <td>
+                            {{ record.date }}
+                        </td>
+
+                        <td>
+                            {{ record.total_chickens }}
+                        </td>
+
+                        <td>
+                            {{ record.mortality }}
+                        </td>
+
+                        <td>
+                            {{ record.live_chickens }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(record.feed) }}
+                        </td>
+
+                        <td>
+                            {{ record.eggs }}
+                        </td>
+
+                        <td>
+
+                            <div class="table-actions">
+
+                                <a
+                                    href="{{ url_for('edit_record', id=record.id) }}"
+                                    class="edit-btn"
+                                >
+                                    Edit
+                                </a>
+
+                                <a
+                                    href="{{ url_for('delete_record', id=record.id) }}"
+                                    class="delete-btn"
+                                    onclick="return confirm('Are you sure you want to delete this record?');"
+                                >
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-records">
+
+            <h3>
+                No Records Found
+            </h3>
+
+            <p>
+                No farm records match your search or
+                selected date range.
+            </p>
+
+            <a href="{{ url_for('records') }}"
+               class="primary-btn">
+                Clear Filters
+            </a>
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+
+<footer class="dashboard-footer">
+
+    <p>
+        © 2026 Poultry Farm Management System
+    </p>
+
+</footer>
+
+
+<style>
+
+/* =====================================================
+   RECORD SEARCH & FILTER
+   ===================================================== */
+
+.record-filter-form {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(220px, 2fr)
+        minmax(160px, 1fr)
+        minmax(160px, 1fr)
+        auto;
+
+    gap: 16px;
+
+    align-items: end;
+
+}
+
+
+.filter-field {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.filter-field label {
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #555;
+
+}
+
+
+.filter-field input {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 12px 14px;
+
+    border: 1px solid #dddddd;
+
+    border-radius: 9px;
+
+    background: #ffffff;
+
+    color: #333;
+
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+
+}
+
+
+.filter-field input:focus {
+
+    border-color: #777;
+
+    box-shadow:
+        0 0 0 3px rgba(0, 0, 0, 0.05);
+
+}
+
+
+.filter-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+    align-items: center;
+
+}
+
+
+.filter-buttons .primary-btn {
+
+    border: none;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+}
+
+
+.filter-buttons .view-btn {
+
+    white-space: nowrap;
+
+}
+
+
+.record-count {
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #777;
+
+}
+
+
+.table-actions {
+
+    display: flex;
+
+    gap: 8px;
+
+    flex-wrap: wrap;
+
+}
+
+
+.edit-btn,
+.delete-btn {
+
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    text-decoration: none;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+
+}
+
+
+.edit-btn {
+
+    background: #f0f0f0;
+
+    color: #333;
+
+}
+
+
+.delete-btn {
+
+    background: #f5f5f5;
+
+    color: #b42318;
+
+}
+
+
+.edit-btn:hover,
+.delete-btn:hover {
+
+    opacity: 0.8;
+
+}
+
+
+@media (max-width: 1000px) {
+
+    .record-filter-form {
+
+        grid-template-columns:
+            1fr 1fr;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .record-filter-form {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .filter-buttons {
+
+        width: 100%;
+
+    }
+
+    .filter-buttons .primary-btn,
+    .filter-buttons .view-btn {
+
+        flex: 1;
+
+        text-align: center;
+
+    }
+
+}
+
+</style>
+
+</body>
+</html>

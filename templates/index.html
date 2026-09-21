@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Poultry Farm Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=5">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     HEADER
+     ================================================== -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+        <div class="brand">
+
+            <img
+                src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                alt="Poultry Farm"
+                class="brand-image"
+            >
+
+            <div>
+
+                <h1>
+                    Poultry Farm
+                </h1>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('home') }}"
+               class="active">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('records') }}">
+                Farm Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('chickens') }}">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('expenses') }}">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('income') }}">
+                Income
+            </a>
+
+            <a href="{{ url_for('profit_loss') }}">
+                Profit &amp; Loss
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-btn">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- ==================================================
+     DASHBOARD
+     ================================================== -->
+
+<main class="dashboard-container">
+
+
+    <!-- PAGE HEADING -->
+
+    <section class="dashboard-heading">
+
+        <div>
+
+            <span class="section-label">
+                FARM OVERVIEW
+            </span>
+
+            <h2>
+                Dashboard
+            </h2>
+
+            <p>
+                Monitor your poultry farm operations
+                in one place.
+            </p>
+
+        </div>
+
+
+        <a href="{{ url_for('daily_entry') }}"
+           class="primary-btn">
+
+            + Add Daily Entry
+
+        </a>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         STATISTICS
+         ================================================== -->
+
+    <section class="stats-grid">
+
+
+        <!-- TOTAL INCOME -->
+
+        <div class="stat-card">
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    TOTAL INCOME
+                </span>
+
+                <h3>
+                    ₹{{ "%.2f"|format(total_income) }}
+                </h3>
+
+                <p class="rate-location">
+                    Income from farm sales
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TOTAL EXPENSES -->
+
+        <div class="stat-card">
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    TOTAL EXPENSES
+                </span>
+
+                <h3>
+                    ₹{{ "%.2f"|format(total_expenses) }}
+                </h3>
+
+                <p class="rate-location">
+                    Farm operating expenses
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- NET PROFIT -->
+
+        <div class="stat-card">
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    NET PROFIT
+                </span>
+
+                <h3>
+                    ₹{{ "%.2f"|format(net_profit) }}
+                </h3>
+
+                <p class="rate-location">
+                    Income minus expenses
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LIVE CHICKEN RATE -->
+
+        <div class="stat-card live-rate-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                    alt="Live Chicken Rate"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span class="stat-label">
+                    LIVE CHICKEN RATE
+                </span>
+
+
+                {% if live_chicken_rate %}
+
+                    <h3>
+                        ₹{{ live_chicken_rate }}
+                        <small>/ kg</small>
+                    </h3>
+
+                    <p class="rate-location">
+                        Bengaluru, Karnataka
+                    </p>
+
+                    <span class="live-indicator">
+                        ● Live Rate
+                    </span>
+
+                {% else %}
+
+                    <h3>
+                        Rate unavailable
+                    </h3>
+
+                    <p class="rate-location">
+                        Please try again later
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+        <!-- TOTAL CHICKENS -->
+
+        <div class="stat-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                    alt="Chickens"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span>
+                    Total Chickens
+                </span>
+
+                <strong class="counter">
+                    {{ total_chickens }}
+                </strong>
+
+                <small>
+                    Latest flock count
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- LIVE CHICKENS -->
+
+        <div class="stat-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chicks.jpg') }}"
+                    alt="Live Chickens"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span>
+                    Live Chickens
+                </span>
+
+                <strong class="counter">
+                    {{ live_chickens }}
+                </strong>
+
+                <small>
+                    Currently active
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MORTALITY -->
+
+        <div class="stat-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/mortality.jpg') }}"
+                    alt="Mortality"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span>
+                    Total Mortality
+                </span>
+
+                <strong class="counter">
+                    {{ total_mortality }}
+                </strong>
+
+                <small>
+                    Recorded mortality
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- EGGS -->
+
+        <div class="stat-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/eggs.jpg') }}"
+                    alt="Egg Production"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span>
+                    Total Eggs
+                </span>
+
+                <strong class="counter">
+                    {{ total_eggs }}
+                </strong>
+
+                <small>
+                    Egg production
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FEED -->
+
+        <div class="stat-card">
+
+            <div class="stat-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/feed.jpg') }}"
+                    alt="Feed"
+                >
+
+            </div>
+
+
+            <div class="stat-content">
+
+                <span>
+                    Total Feed
+                </span>
+
+                <strong>
+                    {{ "%.2f"|format(total_feed) }}
+                </strong>
+
+                <small>
+                    kg consumed
+                </small>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         FINANCE QUICK ACTIONS
+         ================================================== -->
+
+    <section class="finance-actions">
+
+        <div>
+
+            <span class="section-label">
+                FARM FINANCE
+            </span>
+
+            <h2>
+                Financial Management
+            </h2>
+
+            <p>
+                Manage farm income, expenses and
+                profitability from one place.
+            </p>
+
+        </div>
+
+
+        <div class="finance-action-buttons">
+
+            <a href="{{ url_for('expenses') }}"
+               class="primary-btn">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('income') }}"
+               class="primary-btn">
+                Income
+            </a>
+
+            <a href="{{ url_for('profit_loss') }}"
+               class="primary-btn">
+                Profit &amp; Loss
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         FARM HERO
+         ================================================== -->
+
+    <section class="farm-hero">
+
+        <img
+            src="{{ url_for('static', filename='images/farm.jpg') }}"
+            alt="Poultry Farm"
+        >
+
+
+        <div class="farm-hero-overlay">
+
+            <span>
+                POULTRY FARM
+            </span>
+
+            <h2>
+                Healthy Birds. Better Production.
+            </h2>
+
+            <p>
+                Keep track of your flock, daily production,
+                mortality, feed consumption and farm records.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ==================================================
+         RECENT RECORDS
+         ================================================== -->
+
+    <section class="records-card">
+
+
+        <div class="card-heading">
+
+            <div>
+
+                <span class="section-label">
+                    LATEST DATA
+                </span>
+
+                <h2>
+                    Recent Farm Records
+                </h2>
+
+            </div>
+
+
+            <a href="{{ url_for('records') }}"
+               class="view-btn">
+
+                View All
+
+            </a>
+
+        </div>
+
+
+        {% if records %}
+
+
+        <div class="table-wrapper">
+
+            <table class="farm-table">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Date
+                        </th>
+
+                        <th>
+                            Total Chickens
+                        </th>
+
+                        <th>
+                            Mortality
+                        </th>
+
+                        <th>
+                            Live Chickens
+                        </th>
+
+                        <th>
+                            Feed (kg)
+                        </th>
+
+                        <th>
+                            Eggs
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for record in records %}
+
+
+                    <tr>
+
+                        <td>
+                            {{ record.date }}
+                        </td>
+
+                        <td>
+                            {{ record.total_chickens }}
+                        </td>
+
+                        <td>
+                            {{ record.mortality }}
+                        </td>
+
+                        <td>
+                            {{ record.live_chickens }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(record.feed) }}
+                        </td>
+
+                        <td>
+                            {{ record.eggs }}
+                        </td>
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty-records">
+
+            <h3>
+                No Records Yet
+            </h3>
+
+            <p>
+                Add your first daily farm entry
+                to see the data here.
+            </p>
+
+
+            <a href="{{ url_for('daily_entry') }}"
+               class="primary-btn">
+
+                Add Daily Entry
+
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         INFORMATION CARDS
+         ================================================== -->
+
+    <section class="info-grid">
+
+
+        <div class="info-card">
+
+            <span class="info-number">
+                01
+            </span>
+
+            <div>
+
+                <h3>
+                    Daily Monitoring
+                </h3>
+
+                <p>
+                    Record daily chicken count,
+                    mortality, feed consumption
+                    and egg production.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <span class="info-number">
+                02
+            </span>
+
+            <div>
+
+                <h3>
+                    Farm Records
+                </h3>
+
+                <p>
+                    Keep your farm information
+                    organized and easy to review.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="info-card">
+
+            <span class="info-number">
+                03
+            </span>
+
+            <div>
+
+                <h3>
+                    Analytics
+                </h3>
+
+                <p>
+                    Analyze farm performance using
+                    production and flock data.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<!-- ==================================================
+     FOOTER
+     ================================================== -->
+
+<footer class="dashboard-footer">
+
+    <p>
+        © 2026 Poultry Farm Management System
+    </p>
+
+</footer>
+
+
+
+<!-- ==================================================
+     NUMBER ANIMATION
+     ================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        const counters =
+            document.querySelectorAll(".counter");
+
+
+        counters.forEach(counter => {
+
+
+            const target =
+                parseInt(
+                    counter.textContent.replace(/,/g, "")
+                ) || 0;
+
+
+            let current = 0;
+
+            const duration = 900;
+
+            const start =
+                performance.now();
+
+
+            function update(time) {
+
+
+                const progress =
+                    Math.min(
+                        (time - start) / duration,
+                        1
+                    );
+
+
+                current =
+                    Math.floor(
+                        progress * target
+                    );
+
+
+                counter.textContent =
+                    current.toLocaleString();
+
+
+                if (progress < 1) {
+
+                    requestAnimationFrame(update);
+
+                }
+
+                else {
+
+                    counter.textContent =
+                        target.toLocaleString();
+
+                }
+
+            }
+
+
+            requestAnimationFrame(update);
+
+        });
+
+
+    }
+
+);
+
+</script>
+
+
+</body>
+
+</html>

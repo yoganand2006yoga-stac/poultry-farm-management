@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Income | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=3">
+</head>
+
+<body>
+
+    <header class="main-header">
+
+        <div class="header-brand">
+
+            <div class="header-logo">
+                <img src="{{ url_for('static', filename='images/farm.jpg') }}"
+                     alt="Poultry Farm">
+            </div>
+
+            <div>
+                <h1>Poultry Farm</h1>
+                <span>Management System</span>
+            </div>
+
+        </div>
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('records') }}">
+                Records
+            </a>
+
+            <a href="{{ url_for('chickens') }}">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('expenses') }}">
+                Expenses
+            </a>
+
+            <a href="{{ url_for('income') }}"
+               class="active">
+                Income
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <div class="page-heading">
+
+            <div>
+
+                <span class="section-label">
+                    FARM FINANCE
+                </span>
+
+                <h2>Add Farm Income</h2>
+
+                <p>
+                    Record income from chicken, egg,
+                    chick and other farm sales.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('income') }}"
+               class="secondary-btn">
+                ← Back to Income
+            </a>
+
+        </div>
+
+
+        <div class="form-card">
+
+            <form method="POST"
+                  action="{{ url_for('add_income') }}">
+
+                <div class="form-grid">
+
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="source">
+                            Income Source
+                        </label>
+
+                        <select
+                            id="source"
+                            name="source"
+                            required
+                        >
+
+                            <option value="">
+                                Select income source
+                            </option>
+
+                            <option value="Chicken Sales">
+                                Chicken Sales
+                            </option>
+
+                            <option value="Egg Sales">
+                                Egg Sales
+                            </option>
+
+                            <option value="Chick Sales">
+                                Chick Sales
+                            </option>
+
+                            <option value="Manure Sales">
+                                Manure Sales
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="form-group full-width">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            name="description"
+                            placeholder="Example: 100 kg broiler chicken sold"
+                            maxlength="255"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            placeholder="Enter quantity"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="rate">
+                            Rate (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="rate"
+                            name="rate"
+                            placeholder="Enter rate"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Total Amount
+                        </label>
+
+                        <div id="totalPreview"
+                             class="amount-preview">
+                            ₹0.00
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <a href="{{ url_for('income') }}"
+                       class="secondary-btn">
+                        Cancel
+                    </a>
+
+                    <button
+                        type="submit"
+                        class="primary-btn">
+                        Save Income
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        const dateInput =
+            document.getElementById("date");
+
+        const quantityInput =
+            document.getElementById("quantity");
+
+        const rateInput =
+            document.getElementById("rate");
+
+        const totalPreview =
+            document.getElementById("totalPreview");
+
+
+        // Set today's date
+
+        if (dateInput) {
+
+            const today =
+                new Date().toISOString().split("T")[0];
+
+            dateInput.value = today;
+
+        }
+
+
+        // Calculate total amount
+
+        function calculateTotal() {
+
+            const quantity =
+                parseFloat(quantityInput.value) || 0;
+
+            const rate =
+                parseFloat(rateInput.value) || 0;
+
+            const total =
+                quantity * rate;
+
+            totalPreview.textContent =
+                "₹" + total.toFixed(2);
+
+        }
+
+
+        quantityInput.addEventListener(
+            "input",
+            calculateTotal
+        );
+
+        rateInput.addEventListener(
+            "input",
+            calculateTotal
+        );
+
+    </script>
+
+</body>
+
+</html>

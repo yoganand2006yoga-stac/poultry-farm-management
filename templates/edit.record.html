@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Farm Record | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=6">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     HEADER
+     ================================================== -->
+
+<header class="main-header">
+
+    <div class="header-inner">
+
+
+        <div class="brand">
+
+            <div class="brand-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                    alt="Poultry Farm">
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Poultry Farm
+                </h1>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav class="main-nav">
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('records') }}"
+               class="active">
+                Farm Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('chickens') }}">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="logout-link">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     MAIN
+     ================================================== -->
+
+<main class="edit-record-page">
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <div>
+
+            <span class="section-label">
+                FARM RECORDS
+            </span>
+
+            <h2>
+                Edit Farm Record
+            </h2>
+
+            <p>
+                Update the selected daily farm record.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         EDIT CARD
+         ================================================== -->
+
+    <div class="edit-record-card">
+
+
+        <div class="edit-record-header">
+
+            <div>
+
+                <h3>
+                    Update Daily Record
+                </h3>
+
+                <p>
+                    Make the required changes and save the record.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% if record %}
+
+
+        <!-- FORM -->
+
+        <form
+            method="POST"
+            action="{{ url_for('edit_record', id=record.id) }}"
+            class="edit-record-form"
+            id="editRecordForm">
+
+
+            <div class="form-grid">
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        value="{{ record.date }}"
+                        required>
+
+                </div>
+
+
+                <!-- TOTAL CHICKENS -->
+
+                <div class="form-group">
+
+                    <label for="total_chickens">
+                        Total Chickens
+                    </label>
+
+                    <input
+                        type="number"
+                        id="total_chickens"
+                        name="total_chickens"
+                        value="{{ record.total_chickens }}"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+                <!-- MORTALITY -->
+
+                <div class="form-group">
+
+                    <label for="mortality">
+                        Mortality
+                    </label>
+
+                    <input
+                        type="number"
+                        id="mortality"
+                        name="mortality"
+                        value="{{ record.mortality }}"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+                <!-- FEED -->
+
+                <div class="form-group">
+
+                    <label for="feed">
+                        Feed (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="feed"
+                        name="feed"
+                        value="{{ record.feed }}"
+                        min="0"
+                        step="0.01"
+                        required>
+
+                </div>
+
+
+                <!-- EGGS -->
+
+                <div class="form-group">
+
+                    <label for="eggs">
+                        Eggs Produced
+                    </label>
+
+                    <input
+                        type="number"
+                        id="eggs"
+                        name="eggs"
+                        value="{{ record.eggs }}"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ==================================================
+                 LIVE CHICKEN PREVIEW
+                 ================================================== -->
+
+            <div class="live-preview">
+
+
+                <div>
+
+                    <span>
+                        Current Live Chickens
+                    </span>
+
+                    <strong id="liveChickens">
+                        {{ record.live_chickens }}
+                    </strong>
+
+                </div>
+
+
+                <p>
+                    Live chickens are automatically calculated as
+                    <b>Total Chickens − Mortality</b>.
+                </p>
+
+
+            </div>
+
+
+            <!-- ==================================================
+                 FORM ACTIONS
+                 ================================================== -->
+
+            <div class="form-actions">
+
+
+                <a
+                    href="{{ url_for('records') }}"
+                    class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="save-record-button">
+
+                    Save Changes
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+        {% else %}
+
+
+        <!-- ==================================================
+             RECORD NOT FOUND
+             ================================================== -->
+
+        <div class="empty-records">
+
+
+            <h3>
+                Record not found
+            </h3>
+
+
+            <p>
+                The selected farm record does not exist.
+            </p>
+
+
+            <a
+                href="{{ url_for('records') }}"
+                class="cancel-button">
+
+                Back to Records
+
+            </a>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</main>
+
+
+<!-- ==================================================
+     FOOTER
+     ================================================== -->
+
+<footer>
+
+    <p>
+        © 2026 Poultry Farm Management System
+    </p>
+
+</footer>
+
+
+<!-- ==================================================
+     JAVASCRIPT
+     ================================================== -->
+
+{% if record %}
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    const totalInput =
+        document.getElementById("total_chickens");
+
+
+    const mortalityInput =
+        document.getElementById("mortality");
+
+
+    const liveDisplay =
+        document.getElementById("liveChickens");
+
+
+    const form =
+        document.getElementById("editRecordForm");
+
+
+    function updateLiveChickens() {
+
+
+        const total =
+            parseInt(totalInput.value) || 0;
+
+
+        const mortality =
+            parseInt(mortalityInput.value) || 0;
+
+
+        const live =
+            Math.max(total - mortality, 0);
+
+
+        liveDisplay.textContent =
+            live.toLocaleString();
+
+    }
+
+
+    totalInput.addEventListener(
+        "input",
+        updateLiveChickens
+    );
+
+
+    mortalityInput.addEventListener(
+        "input",
+        updateLiveChickens
+    );
+
+
+    form.addEventListener(
+        "submit",
+        function (event) {
+
+
+            const total =
+                parseInt(totalInput.value) || 0;
+
+
+            const mortality =
+                parseInt(mortalityInput.value) || 0;
+
+
+            if (mortality > total) {
+
+                event.preventDefault();
+
+
+                alert(
+                    "Mortality cannot be greater than total chickens."
+                );
+
+
+                mortalityInput.focus();
+
+
+                return;
+
+            }
+
+
+            if (total < 0 || mortality < 0) {
+
+                event.preventDefault();
+
+
+                alert(
+                    "Chicken values cannot be negative."
+                );
+
+
+                return;
+
+            }
+
+        }
+    );
+
+
+    updateLiveChickens();
+
+});
+
+</script>
+
+{% endif %}
+
+
+</body>
+
+</html>

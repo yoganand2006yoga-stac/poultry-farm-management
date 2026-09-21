@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=3">
+</head>
+
+<body class="login-page">
+
+    <div class="login-wrapper">
+
+        <!-- LEFT IMAGE PANEL -->
+
+        <div class="login-image-panel">
+
+            <img
+                src="{{ url_for('static', filename='images/farm.jpg') }}"
+                alt="Poultry Farm"
+            >
+
+            <div class="login-image-overlay">
+
+                <span>POULTRY FARM</span>
+
+                <h2>
+                    Smarter Farm.<br>
+                    Better Production.
+                </h2>
+
+                <p>
+                    Manage your flock, daily production,
+                    feed consumption and farm records
+                    in one place.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT LOGIN PANEL -->
+
+        <div class="login-form-panel">
+
+            <div class="login-brand">
+
+                <div class="login-logo">
+                    <img
+                        src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                        alt="Poultry Farm"
+                    >
+                </div>
+
+                <div>
+                    <h1>Poultry Farm</h1>
+                    <span>Management System</span>
+                </div>
+
+            </div>
+
+
+            <div class="login-heading">
+
+                <span>SECURE ACCESS</span>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Sign in to manage your poultry farm.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('login') }}">
+
+                <div class="login-field">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="login-field">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button">
+
+                    Login to Dashboard
+
+                </button>
+<div class="forgot-password">
+    <a href="{{ url_for('forgot_password') }}">
+        Forgot Password?
+    </a>
+</div>
+            </form>
+
+
+            <div class="login-footer-text">
+
+                Poultry Farm Analytics & Production Monitoring
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</body>
+</html>

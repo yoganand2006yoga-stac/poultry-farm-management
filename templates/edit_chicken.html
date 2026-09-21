@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% if chicken %}
+            Edit Chicken
+        {% else %}
+            Add Chicken
+        {% endif %}
+        | Poultry Farm
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=3">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     HEADER
+     ================================================== -->
+
+<header>
+
+    <div class="header-inner">
+
+
+        <div class="brand">
+
+            <div class="brand-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                    alt="Poultry Farm">
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Poultry Farm
+                </h1>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('chickens') }}"
+               class="active">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('records') }}">
+                Farm Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     MAIN
+     ================================================== -->
+
+<main>
+
+
+    <div class="card">
+
+
+        <p class="section-label">
+            FLOCK MANAGEMENT
+        </p>
+
+
+        {% if chicken %}
+
+            <h2>
+                Edit Chicken
+            </h2>
+
+            <p>
+                Update the chicken flock information.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('edit_chicken', id=chicken.id) }}">
+
+        {% else %}
+
+            <h2>
+                Add Chicken
+            </h2>
+
+            <p>
+                Enter the chicken flock information.
+            </p>
+
+
+            <form
+                method="POST"
+                action="{{ url_for('add_chicken') }}">
+
+        {% endif %}
+
+
+            <!-- ==========================================
+                 CHICKEN NAME
+                 ========================================== -->
+
+            <label for="chicken_name">
+                Chicken Name
+            </label>
+
+
+            <input
+                type="text"
+                id="chicken_name"
+                name="chicken_name"
+                placeholder="Example: Batch A"
+                value="{{ chicken.chicken_name if chicken else '' }}"
+                maxlength="100"
+                required>
+
+
+            <!-- ==========================================
+                 BREED
+                 ========================================== -->
+
+            <label for="breed">
+                Breed
+            </label>
+
+
+            <input
+                type="text"
+                id="breed"
+                name="breed"
+                placeholder="Example: Broiler"
+                value="{{ chicken.breed if chicken else '' }}"
+                maxlength="100"
+                required>
+
+
+            <!-- ==========================================
+                 AGE
+                 ========================================== -->
+
+            <label for="age">
+                Age (Days)
+            </label>
+
+
+            <input
+                type="number"
+                id="age"
+                name="age"
+                placeholder="Enter age"
+                min="0"
+                step="1"
+                value="{{ chicken.age if chicken else '' }}"
+                required>
+
+
+            <!-- ==========================================
+                 QUANTITY
+                 ========================================== -->
+
+            <label for="quantity">
+                Quantity
+            </label>
+
+
+            <input
+                type="number"
+                id="quantity"
+                name="quantity"
+                placeholder="Enter quantity"
+                min="0"
+                step="1"
+                value="{{ chicken.quantity if chicken else '' }}"
+                required>
+
+
+            <!-- ==========================================
+                 STATUS
+                 ========================================== -->
+
+            <label for="status">
+                Status
+            </label>
+
+
+            <select
+                id="status"
+                name="status"
+                required>
+
+
+                <option value="">
+                    Select status
+                </option>
+
+
+                <option
+                    value="Active"
+                    {% if chicken and chicken.status == "Active" %}
+                        selected
+                    {% endif %}>
+
+                    Active
+
+                </option>
+
+
+                <option
+                    value="Inactive"
+                    {% if chicken and chicken.status == "Inactive" %}
+                        selected
+                    {% endif %}>
+
+                    Inactive
+
+                </option>
+
+
+                <option
+                    value="Sold"
+                    {% if chicken and chicken.status == "Sold" %}
+                        selected
+                    {% endif %}>
+
+                    Sold
+
+                </option>
+
+
+            </select>
+
+
+            <!-- ==========================================
+                 FORM ACTIONS
+                 ========================================== -->
+
+            <div class="form-actions">
+
+
+                <a
+                    href="{{ url_for('chickens') }}"
+                    class="cancel-button">
+
+                    Cancel
+
+                </a>
+
+
+                <button type="submit">
+
+                    {% if chicken %}
+                        Update Chicken
+                    {% else %}
+                        Save Chicken
+                    {% endif %}
+
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
+
+</main>
+
+
+<!-- ==================================================
+     FOOTER
+     ================================================== -->
+
+<footer>
+
+    <div class="footer-line"></div>
+
+    <p>
+        Poultry Farm Analytics & Production Monitoring
+    </p>
+
+</footer>
+
+
+</body>
+
+</html>

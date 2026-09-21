@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Daily Entry | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}?v=3">
+
+</head>
+
+
+<body>
+
+
+<!-- ==================================================
+     HEADER
+     ================================================== -->
+
+<header>
+
+    <div class="header-inner">
+
+
+        <div class="brand">
+
+            <div class="brand-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                    alt="Poultry Farm">
+
+            </div>
+
+
+            <div>
+
+                <h1>
+                    Poultry Farm
+                </h1>
+
+                <span>
+                    Management System
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <nav>
+
+            <a href="{{ url_for('home') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('daily_entry') }}"
+               class="active">
+                Daily Entry
+            </a>
+
+            <a href="{{ url_for('records') }}">
+                Farm Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">
+                Analytics
+            </a>
+
+            <a href="{{ url_for('chickens') }}">
+                Chickens
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+<!-- ==================================================
+     MAIN
+     ================================================== -->
+
+<main>
+
+
+    <!-- PAGE HEADING -->
+
+    <div class="page-heading">
+
+        <span>
+            FARM MANAGEMENT
+        </span>
+
+        <h2>
+            Daily Farm Entry
+        </h2>
+
+        <p>
+            Record today's chicken, mortality, feed
+            and egg production data.
+        </p>
+
+    </div>
+
+
+    <!-- ==================================================
+         ENTRY AREA
+         ================================================== -->
+
+    <div class="entry-layout">
+
+
+        <!-- FORM -->
+
+        <div class="entry-card">
+
+
+            <div class="section-heading">
+
+                <span>
+                    DAILY DATA
+                </span>
+
+                <h3>
+                    Enter Farm Information
+                </h3>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('daily_entry') }}"
+                  id="dailyEntryForm">
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label for="date">
+                        Date
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        name="date"
+                        required>
+
+                </div>
+
+
+                <!-- TOTAL CHICKENS -->
+
+                <div class="form-group">
+
+                    <label for="total_chickens">
+                        Total Chickens
+                    </label>
+
+                    <input
+                        type="number"
+                        id="total_chickens"
+                        name="total_chickens"
+                        placeholder="Enter total chickens"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+                <!-- MORTALITY -->
+
+                <div class="form-group">
+
+                    <label for="mortality">
+                        Chickens Died
+                    </label>
+
+                    <input
+                        type="number"
+                        id="mortality"
+                        name="mortality"
+                        placeholder="Enter number of deaths"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+                <!-- FEED -->
+
+                <div class="form-group">
+
+                    <label for="feed">
+                        Feed Consumed (kg)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="feed"
+                        name="feed"
+                        placeholder="Enter feed quantity"
+                        min="0"
+                        step="0.01"
+                        required>
+
+                </div>
+
+
+                <!-- EGGS -->
+
+                <div class="form-group">
+
+                    <label for="eggs">
+                        Eggs Produced
+                    </label>
+
+                    <input
+                        type="number"
+                        id="eggs"
+                        name="eggs"
+                        placeholder="Enter eggs produced"
+                        min="0"
+                        step="1"
+                        required>
+
+                </div>
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="save-button">
+
+                    Save Daily Record
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+        <!-- ==================================================
+             FARM IMAGE
+             ================================================== -->
+
+        <div class="entry-image-card">
+
+
+            <img
+                src="{{ url_for('static', filename='images/chicks.jpg') }}"
+                alt="Chickens in poultry farm">
+
+
+            <div class="image-overlay">
+
+                <span>
+                    POULTRY FARM
+                </span>
+
+                <h3>
+                    Keep your farm data organized.
+                </h3>
+
+                <p>
+                    Record daily production and monitor
+                    your flock performance.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ==================================================
+         SAVED RECORD
+         ================================================== -->
+
+    {% if record %}
+
+
+    <div class="saved-record">
+
+
+        <div class="success-title">
+
+            <span>
+                RECORD SAVED
+            </span>
+
+            <h2>
+                Today's Farm Summary
+            </h2>
+
+        </div>
+
+
+        <div class="summary-grid">
+
+
+            <!-- DATE -->
+
+            <div class="result-box">
+
+                <span>
+                    Date
+                </span>
+
+                <strong>
+                    {{ record.date }}
+                </strong>
+
+            </div>
+
+
+            <!-- TOTAL CHICKENS -->
+
+            <div class="result-box">
+
+                <span>
+                    Total Chickens
+                </span>
+
+                <strong>
+                    {{ record.total_chickens }}
+                </strong>
+
+            </div>
+
+
+            <!-- DEATHS -->
+
+            <div class="result-box">
+
+                <span>
+                    Chickens Died
+                </span>
+
+                <strong class="death-number">
+                    {{ record.mortality }}
+                </strong>
+
+            </div>
+
+
+            <!-- LIVE CHICKENS -->
+
+            <div class="result-box">
+
+                <span>
+                    Live Chickens
+                </span>
+
+                <strong>
+                    {{ record.live_chickens }}
+                </strong>
+
+            </div>
+
+
+            <!-- EGGS -->
+
+            <div class="result-box">
+
+                <span>
+                    Eggs Produced
+                </span>
+
+                <strong>
+                    {{ record.eggs }}
+                </strong>
+
+            </div>
+
+
+            <!-- FEED -->
+
+            <div class="result-box">
+
+                <span>
+                    Feed Consumed
+                </span>
+
+                <strong>
+                    {{ "%.2f"|format(record.feed) }} kg
+                </strong>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+<!-- ==================================================
+     FOOTER
+     ================================================== -->
+
+<footer>
+
+    <div></div>
+
+    Poultry Farm Analytics & Production Monitoring
+
+</footer>
+
+
+<!-- ==================================================
+     DAILY ENTRY VALIDATION + DEFAULT DATE
+     ================================================== -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* -----------------------------------------------
+       SET TODAY'S DATE
+       ----------------------------------------------- */
+
+    const dateInput =
+        document.getElementById("date");
+
+
+    if (dateInput && !dateInput.value) {
+
+        const today =
+            new Date();
+
+
+        const year =
+            today.getFullYear();
+
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(2, "0");
+
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(2, "0");
+
+
+        dateInput.value =
+            `${year}-${month}-${day}`;
+
+    }
+
+
+    /* -----------------------------------------------
+       FORM VALIDATION
+       ----------------------------------------------- */
+
+    const form =
+        document.getElementById("dailyEntryForm");
+
+
+    if (!form) {
+        return;
+    }
+
+
+    form.addEventListener("submit", function (event) {
+
+
+        const totalChickens =
+            parseInt(
+                document.getElementById(
+                    "total_chickens"
+                ).value
+            ) || 0;
+
+
+        const mortality =
+            parseInt(
+                document.getElementById(
+                    "mortality"
+                ).value
+            ) || 0;
+
+
+        const feed =
+            parseFloat(
+                document.getElementById(
+                    "feed"
+                ).value
+            ) || 0;
+
+
+        const eggs =
+            parseInt(
+                document.getElementById(
+                    "eggs"
+                ).value
+            ) || 0;
+
+
+        /* No negative values */
+
+        if (
+            totalChickens < 0 ||
+            mortality < 0 ||
+            feed < 0 ||
+            eggs < 0
+        ) {
+
+            event.preventDefault();
+
+            alert(
+                "Values cannot be negative."
+            );
+
+            return;
+
+        }
+
+
+        /* Mortality cannot exceed flock */
+
+        if (mortality > totalChickens) {
+
+            event.preventDefault();
+
+            alert(
+                "Chickens died cannot be greater than total chickens."
+            );
+
+            return;
+
+        }
+
+    });
+
+});
+
+</script>
+
+
+</body>
+
+</html>
