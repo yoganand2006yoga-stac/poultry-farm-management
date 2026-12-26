@@ -32,45 +32,29 @@
 
         </div>
 
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Main navigation">
 
-            <a href="{{ url_for('home') }}">
-                Dashboard
-            </a>
+            <a href="{{ url_for('home') }}">Dashboard</a>
 
-            <a href="{{ url_for('daily_entry') }}">
-                Daily Entry
-            </a>
+            <a href="{{ url_for('daily_entry') }}">Daily Entry</a>
 
             <a href="{{ url_for('records') }}"
-               class="active">
-                Farm Records
-            </a>
+               class="active"
+               aria-current="page">Farm Records</a>
 
-            <a href="{{ url_for('analytics') }}">
-                Analytics
-            </a>
+            <a href="{{ url_for('monthly_records') }}">Monthly Records</a>
 
-            <a href="{{ url_for('chickens') }}">
-                Chickens
-            </a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
 
-            <a href="{{ url_for('expenses') }}">
-                Expenses
-            </a>
+            <a href="{{ url_for('chickens') }}">Chickens</a>
 
-            <a href="{{ url_for('income') }}">
-                Income
-            </a>
+            <a href="{{ url_for('expenses') }}">Expenses</a>
 
-            <a href="{{ url_for('profit_loss') }}">
-                Profit &amp; Loss
-            </a>
+            <a href="{{ url_for('income') }}">Income</a>
 
-            <a href="{{ url_for('logout') }}"
-               class="logout-btn">
-                Logout
-            </a>
+            <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
 
         </nav>
 

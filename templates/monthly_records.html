@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Monthly poultry farm production and mortality records.">
+
+    <title>Monthly Records | Poultry Farm</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Monthly Records Navigation */
+        .main-header {
+            width: 100%;
+        }
+
+        .header-inner {
+            width: 94%;
+            max-width: 1500px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .main-nav a {
+            white-space: nowrap;
+        }
+
+        .main-nav a.active {
+            background: rgba(255, 255, 255, 0.20);
+            border-radius: 7px;
+        }
+
+        /* Monthly Records Layout */
+        .monthly-container {
+            width: 92%;
+            max-width: 1400px;
+            margin: 35px auto;
+        }
+
+        .monthly-header {
+            margin-bottom: 25px;
+        }
+
+        .monthly-header h2 {
+            margin: 10px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        /* Month Filter */
+        .month-filter {
+            display: flex;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .month-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .month-field label {
+            font-weight: 600;
+        }
+
+        .month-field input {
+            min-height: 42px;
+            padding: 8px 12px;
+            border: 1px solid #d5ddd8;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .month-filter button,
+        .download-btn {
+            min-height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #16734a;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .month-filter button:hover,
+        .download-btn:hover {
+            background: #0d5c3a;
+        }
+
+        .download-btn {
+            background: #2458a6;
+        }
+
+        .download-btn:hover {
+            background: #19447f;
+        }
+
+        /* Summary Cards */
+        .monthly-summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .monthly-summary-card {
+            padding: 22px;
+            background: #ffffff;
+            border-radius: 12px;
+            border-left: 4px solid #16734a;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .monthly-summary-card p {
+            margin: 0 0 12px;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        .monthly-summary-card h3 {
+            margin: 0;
+            color: #16734a;
+            font-size: 28px;
+            overflow-wrap: anywhere;
+        }
+
+        /* Records Table */
+        .monthly-table-card {
+            padding: 24px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+        }
+
+        .monthly-table-heading {
+            margin-bottom: 20px;
+        }
+
+        .monthly-table-heading h2 {
+            margin: 8px 0 0;
+        }
+
+        .monthly-table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .monthly-table {
+            width: 100%;
+            min-width: 850px;
+            border-collapse: collapse;
+        }
+
+        .monthly-table th,
+        .monthly-table td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8ece9;
+            white-space: nowrap;
+        }
+
+        .monthly-table th {
+            background: #eaf5ee;
+            color: #155d3b;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .monthly-table tbody tr:hover {
+            background: #f7fbf8;
+        }
+
+        .mortality-cell {
+            color: #d32f2f;
+            font-weight: 600;
+        }
+
+        .live-cell {
+            color: #16734a;
+            font-weight: 600;
+        }
+
+        .monthly-empty-message {
+            padding: 35px 20px;
+            text-align: center;
+            color: #667085;
+            line-height: 1.8;
+        }
+
+        .monthly-empty-message strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #344054;
+            font-size: 17px;
+        }
+
+        .dashboard-footer {
+            margin-top: 40px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        /* Tablet */
+        @media (max-width: 1150px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 17px 0;
+            }
+
+            .main-nav {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .monthly-summary-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+            .monthly-container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .main-nav {
+                gap: 4px;
+            }
+
+            .main-nav a {
+                padding: 8px 9px;
+                font-size: 11px;
+            }
+
+            .month-filter {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .month-field input,
+            .month-filter button,
+            .download-btn {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .monthly-summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .monthly-summary-card {
+                padding: 18px;
+            }
+
+            .monthly-table-card {
+                padding: 15px;
+            }
+
+            .monthly-header h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Header -->
+<header class="main-header">
+    <div class="header-inner">
+
+        <a class="brand"
+           href="{{ url_for('home') }}"
+           aria-label="Poultry Farm Dashboard">
+
+            <div class="brand-image">
+                <img src="{{ url_for('static', filename='images/chickens.jpg') }}"
+                     alt="Poultry Farm">
+            </div>
+
+            <div>
+                <h1>Poultry Farm</h1>
+                <span>Management System</span>
+            </div>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <a href="{{ url_for('home') }}">Dashboard</a>
+
+            <a href="{{ url_for('daily_entry') }}">Daily Entry</a>
+
+            <a href="{{ url_for('records') }}">Farm Records</a>
+
+            <a href="{{ url_for('monthly_records') }}"
+               class="active"
+               aria-current="page">
+                Monthly Records
+            </a>
+
+            <a href="{{ url_for('analytics') }}">Analytics</a>
+
+            <a href="{{ url_for('chickens') }}">Chickens</a>
+
+            <a href="{{ url_for('expenses') }}">Expenses</a>
+
+            <a href="{{ url_for('income') }}">Income</a>
+
+            <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+
+        </nav>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="monthly-container">
+
+    <section class="monthly-header">
+
+        <span class="section-label">FARM MANAGEMENT / REPORTS</span>
+
+        <h2>Monthly Farm Records</h2>
+
+        <p>
+            Review daily entries, production totals, feed consumption,
+            and flock status for a selected month.
+        </p>
+
+    </section>
+
+    <!-- Month Selection -->
+    <form class="month-filter"
+          method="GET"
+          action="{{ url_for('monthly_records') }}">
+
+        <div class="month-field">
+
+            <label for="month">Select month</label>
+
+            <input type="month"
+                   id="month"
+                   name="month"
+                   value="{{ selected_month }}"
+                   required>
+
+        </div>
+
+        <button type="submit">View Records</button>
+
+        <a href="{{ url_for('download_monthly_records', month=selected_month) }}"
+           class="download-btn">
+            Download Monthly Report
+        </a>
+
+    </form>
+
+    <!-- Monthly Summary -->
+    <section class="monthly-summary-grid"
+             aria-label="Monthly summary">
+
+        <article class="monthly-summary-card">
+            <p>Daily Entries</p>
+            <h3>{{ summary.entry_count or 0 }}</h3>
+        </article>
+
+        <article class="monthly-summary-card">
+            <p>Total Mortality</p>
+            <h3>{{ summary.total_mortality or 0 }}</h3>
+        </article>
+
+        <article class="monthly-summary-card">
+            <p>Total Feed Used</p>
+            <h3>{{ "%.2f"|format(summary.total_feed or 0) }} kg</h3>
+        </article>
+
+        <article class="monthly-summary-card">
+            <p>Total Eggs Produced</p>
+            <h3>{{ summary.total_eggs or 0 }}</h3>
+        </article>
+
+        <article class="monthly-summary-card">
+            <p>Latest Total Chickens</p>
+            <h3>{{ latest.total_chickens if latest else 0 }}</h3>
+        </article>
+
+        <article class="monthly-summary-card">
+            <p>Latest Live Chickens</p>
+            <h3>{{ latest.live_chickens if latest else 0 }}</h3>
+        </article>
+
+    </section>
+
+    <!-- Daily Records Table -->
+    <section class="monthly-table-card">
+
+        <div class="monthly-table-heading">
+
+            <span class="section-label">SELECTED PERIOD</span>
+
+            <h2>Daily Entries — {{ selected_month }}</h2>
+
+        </div>
+
+        {% if monthly_entries %}
+
+        <div class="monthly-table-wrapper">
+
+            <table class="monthly-table">
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Chicken Batch</th>
+                        <th>Total Chickens</th>
+                        <th>Mortality</th>
+                        <th>Live Chickens</th>
+                        <th>Feed (kg)</th>
+                        <th>Eggs</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for entry in monthly_entries %}
+
+                    <tr>
+                        <td>{{ entry.date }}</td>
+
+                        <td>
+                            {{ entry.chicken_name or "Batch not recorded" }}
+                        </td>
+
+                        <td>{{ entry.total_chickens }}</td>
+
+                        <td class="mortality-cell">
+                            {{ entry.mortality }}
+                        </td>
+
+                        <td class="live-cell">
+                            {{ entry.live_chickens }}
+                        </td>
+
+                        <td>{{ "%.2f"|format(entry.feed or 0) }}</td>
+
+                        <td>{{ entry.eggs }}</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="monthly-empty-message">
+
+            <strong>No records found for this month</strong>
+
+            Add a farm record from Daily Entry, or choose another month
+            to view its records.
+
+        </div>
+
+        {% endif %}
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="dashboard-footer">
+    Poultry Farm Analytics &amp; Production Monitoring
+</footer>
+
+</body>
+</html>

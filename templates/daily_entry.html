@@ -23,7 +23,7 @@
      HEADER
      ================================================== -->
 
-<header>
+<header class="main-header">
 
     <div class="header-inner">
 
@@ -54,32 +54,29 @@
         </div>
 
 
-        <nav>
+        <nav class="main-nav" aria-label="Main navigation">
 
-            <a href="{{ url_for('home') }}">
-                Dashboard
-            </a>
+            <a href="{{ url_for('home') }}">Dashboard</a>
 
             <a href="{{ url_for('daily_entry') }}"
-               class="active">
-                Daily Entry
-            </a>
+               class="active"
+               aria-current="page">Daily Entry</a>
 
-            <a href="{{ url_for('records') }}">
-                Farm Records
-            </a>
+            <a href="{{ url_for('records') }}">Farm Records</a>
 
-            <a href="{{ url_for('analytics') }}">
-                Analytics
-            </a>
+            <a href="{{ url_for('monthly_records') }}">Monthly Records</a>
 
-            <a href="{{ url_for('chickens') }}">
-                Chickens
-            </a>
+            <a href="{{ url_for('analytics') }}">Analytics</a>
 
-            <a href="{{ url_for('logout') }}">
-                Logout
-            </a>
+            <a href="{{ url_for('chickens') }}">Chickens</a>
+
+            <a href="{{ url_for('expenses') }}">Expenses</a>
+
+            <a href="{{ url_for('income') }}">Income</a>
+
+            <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
+
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
 
         </nav>
 
@@ -162,6 +159,24 @@
                 </div>
 
 
+                <!-- CHICKEN BATCH -->
+                <div class="form-group">
+                    <label for="chicken_id">Select Chicken Batch</label>
+                    <select id="chicken_id" name="chicken_id" required>
+                        <option value="">Choose a batch</option>
+                        {% for batch in chicken_batches %}
+                        <option
+                            value="{{ batch.id }}"
+                            data-quantity="{{ batch.quantity }}"
+                            data-mortality="{{ batch.mortality or 0 }}">
+                            {{ batch.chicken_name }} — {{ batch.quantity }} chickens
+                            ({{ batch.quantity - (batch.mortality or 0) }} live)
+                        </option>
+                        {% endfor %}
+                    </select>
+                    <small id="batchLiveInfo">Choose a batch to see its current live count.</small>
+                </div>
+
                 <!-- TOTAL CHICKENS -->
 
                 <div class="form-group">
@@ -174,9 +189,10 @@
                         type="number"
                         id="total_chickens"
                         name="total_chickens"
-                        placeholder="Enter total chickens"
+                        placeholder="Select a batch first"
                         min="0"
                         step="1"
+                        readonly
                         required>
 
                 </div>
@@ -491,73 +507,73 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
+    const batchSelect = document.getElementById("chicken_id");
+    const totalChickensInput = document.getElementById("total_chickens");
+    const batchLiveInfo = document.getElementById("batchLiveInfo");
+
+    function updateBatchInfo() {
+        if (!batchSelect) return;
+        const option = batchSelect.options[batchSelect.selectedIndex];
+
+        if (!batchSelect.value || !option) {
+            totalChickensInput.value = "";
+            if (batchLiveInfo) {
+                batchLiveInfo.textContent = "Choose a batch to see its current live count.";
+            }
+            return;
+        }
+
+        const quantity = parseInt(option.dataset.quantity, 10) || 0;
+        const mortalitySoFar = parseInt(option.dataset.mortality, 10) || 0;
+        const liveNow = Math.max(quantity - mortalitySoFar, 0);
+        totalChickensInput.value = quantity;
+
+        if (batchLiveInfo) {
+            batchLiveInfo.textContent =
+                "Current live chickens: " + liveNow +
+                " | Cumulative deaths before this entry: " + mortalitySoFar;
+        }
+    }
+
+    if (batchSelect) {
+        batchSelect.addEventListener("change", updateBatchInfo);
+        updateBatchInfo();
+    }
+
     form.addEventListener("submit", function (event) {
 
 
+        const batchSelect = document.getElementById("chicken_id");
+        const selectedOption = batchSelect.options[batchSelect.selectedIndex];
         const totalChickens =
-            parseInt(
-                document.getElementById(
-                    "total_chickens"
-                ).value
-            ) || 0;
-
-
+            parseInt(document.getElementById("total_chickens").value, 10) || 0;
         const mortality =
-            parseInt(
-                document.getElementById(
-                    "mortality"
-                ).value
-            ) || 0;
-
-
+            parseInt(document.getElementById("mortality").value, 10) || 0;
         const feed =
-            parseFloat(
-                document.getElementById(
-                    "feed"
-                ).value
-            ) || 0;
-
-
+            parseFloat(document.getElementById("feed").value) || 0;
         const eggs =
-            parseInt(
-                document.getElementById(
-                    "eggs"
-                ).value
-            ) || 0;
+            parseInt(document.getElementById("eggs").value, 10) || 0;
 
-
-        /* No negative values */
-
-        if (
-            totalChickens < 0 ||
-            mortality < 0 ||
-            feed < 0 ||
-            eggs < 0
-        ) {
-
+        if (!batchSelect.value) {
             event.preventDefault();
-
-            alert(
-                "Values cannot be negative."
-            );
-
+            alert("Please select a chicken batch.");
             return;
-
         }
 
+        const batchQuantity = parseInt(selectedOption.dataset.quantity, 10) || 0;
+        const batchMortality = parseInt(selectedOption.dataset.mortality, 10) || 0;
+        const currentlyLive = Math.max(batchQuantity - batchMortality, 0);
 
-        /* Mortality cannot exceed flock */
-
-        if (mortality > totalChickens) {
-
+        if (mortality < 0 || feed < 0 || eggs < 0) {
             event.preventDefault();
-
-            alert(
-                "Chickens died cannot be greater than total chickens."
-            );
-
+            alert("Values cannot be negative.");
             return;
+        }
 
+        if (mortality > currentlyLive) {
+            event.preventDefault();
+            alert("Daily deaths cannot exceed the live chickens in this batch (" + currentlyLive + ").");
+            return;
         }
 
     });

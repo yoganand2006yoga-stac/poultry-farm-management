@@ -65,6 +65,10 @@
                 Farm Records
             </a>
 
+            <a href="{{ url_for('monthly_records') }}">
+                Monthly Records
+            </a>
+
             <a href="{{ url_for('analytics') }}">
                 Analytics
             </a>
@@ -296,7 +300,7 @@
                 </strong>
 
                 <small>
-                    Latest flock count
+                    Original quantity across all batches
                 </small>
 
             </div>
@@ -326,11 +330,11 @@
                 </span>
 
                 <strong class="counter">
-                    {{ live_chickens }}
+                    {{ total_live_chickens }}
                 </strong>
 
                 <small>
-                    Currently active
+                    Live birds across all batches
                 </small>
 
             </div>
@@ -364,7 +368,7 @@
                 </strong>
 
                 <small>
-                    Recorded mortality
+                    Cumulative deaths across all batches
                 </small>
 
             </div>
@@ -485,6 +489,11 @@
                 Profit &amp; Loss
             </a>
 
+            <a href="{{ url_for('monthly_records') }}"
+               class="primary-btn">
+                Monthly Records
+            </a>
+
         </div>
 
     </section>
@@ -522,6 +531,60 @@
 
     </section>
 
+
+
+
+    <!-- ==================================================
+         CHICKEN BATCHES
+         ================================================== -->
+
+    <section class="records-card chicken-batches-card">
+        <div class="card-heading">
+            <div>
+                <span class="section-label">FLOCK RECORDS</span>
+                <h2>Your Chicken Batches</h2>
+                <p>View each batch's total chickens, mortality, live count, and status.</p>
+            </div>
+            <a href="{{ url_for('chickens') }}" class="view-btn">Manage Batches</a>
+        </div>
+
+        {% if chicken_batches is defined and chicken_batches %}
+        <div class="table-wrapper">
+            <table class="farm-table">
+                <thead>
+                    <tr>
+                       <th>Batch Name</th>
+                        <th>Breed</th>
+                        <th>Age</th>
+                        <th>Total Chickens</th>
+                        <th>Mortality</th>
+                        <th>Live Chickens</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for batch in chicken_batches %}
+                    <tr>
+                        <td>{{ batch.chicken_name }}</td>
+                        <td>{{ batch.breed }}</td>
+                        <td>{{ batch.age }}</td>
+                        <td>{{ batch.quantity }}</td>
+                        <td>{{ batch.mortality|default(0) }}</td>
+                        <td>{{ batch.live_quantity|default(batch.live_chickens|default(batch.quantity - (batch.mortality|default(0)))) }}</td>
+                        <td>{{ batch.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-records">
+            <h3>Batch list is not connected yet</h3>
+            <p>After the dashboard route passes the chicken_batches variable from the database, all saved batches will appear here.</p>
+            <a href="{{ url_for('chickens') }}" class="primary-btn">View Chicken Batches</a>
+        </div>
+        {% endif %}
+    </section>
 
 
     <!-- ==================================================

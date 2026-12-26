@@ -47,45 +47,29 @@
         </div>
 
 
-        <nav class="main-nav">
+        <nav class="main-nav" aria-label="Main navigation">
 
-            <a href="{{ url_for('home') }}">
-                Dashboard
-            </a>
+            <a href="{{ url_for('home') }}">Dashboard</a>
 
-            <a href="{{ url_for('daily_entry') }}">
-                Daily Entry
-            </a>
+            <a href="{{ url_for('daily_entry') }}">Daily Entry</a>
 
-            <a href="{{ url_for('records') }}">
-                Farm Records
-            </a>
+            <a href="{{ url_for('records') }}">Farm Records</a>
 
-            <a href="{{ url_for('analytics') }}">
-                Analytics
-            </a>
+            <a href="{{ url_for('monthly_records') }}">Monthly Records</a>
+
+            <a href="{{ url_for('analytics') }}">Analytics</a>
 
             <a href="{{ url_for('chickens') }}"
-               class="active">
-                Chickens
-            </a>
+               class="active"
+               aria-current="page">Chickens</a>
 
-            <a href="{{ url_for('expenses') }}">
-                Expenses
-            </a>
+            <a href="{{ url_for('expenses') }}">Expenses</a>
 
-            <a href="{{ url_for('income') }}">
-                Income
-            </a>
+            <a href="{{ url_for('income') }}">Income</a>
 
-            <a href="{{ url_for('profit_loss') }}">
-                Profit &amp; Loss
-            </a>
+            <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
 
-            <a href="{{ url_for('logout') }}"
-               class="logout-btn">
-                Logout
-            </a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
 
         </nav>
 
@@ -307,6 +291,14 @@
                         </th>
 
                         <th>
+                            Mortality
+                        </th>
+
+                        <th>
+                            Live Chickens
+                        </th>
+
+                        <th>
                             Status
                         </th>
 
@@ -348,10 +340,28 @@
                             {{ chicken.quantity }}
                         </td>
 
+                         
+                        <td>
+                            <form action="{{ url_for('update_chicken_mortality', id=chicken.id) }}"
+                                  method="POST"
+                                  style="display: flex; gap: 6px; align-items: center; min-width: 150px;">
+                                <input type="number"
+                                       name="mortality"
+                                       min="0"
+                                       max="{{ chicken.quantity }}"
+                                       value="{{ chicken.mortality }}"
+                                       required
+                                       aria-label="Mortality for {{ chicken.chicken_name }}"
+                                       style="width: 76px; padding: 7px; box-sizing: border-box;">
+                                <button type="submit" class="primary-btn">Save</button>
+                            </form>
+                        </td>
 
                         <td>
+                            {{ [chicken.quantity - chicken.mortality, 0]|max }}
+                        </td>
 
-
+                        <td>
                             {% if chicken.status == "Active" %}
 
                                 <span class="status-badge status-active">
@@ -371,14 +381,9 @@
                                 </span>
 
                             {% endif %}
-
-
                         </td>
 
-
                         <td>
-
-
                             <div class="table-actions">
 
 

@@ -1,254 +1,298 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Add Expense | Poultry Farm</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=4">
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}?v=3">
+    <style>
+        /* Keep the shared header compact and consistent across pages. */
+        .main-header {
+            width: 100%;
+        }
+
+        .main-header .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 0 0 auto;
+            min-width: 0;
+        }
+
+        .main-header .header-logo {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .main-header .header-logo img {
+            display: block;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: 100%;
+            object-fit: cover;
+        }
+
+        .main-header .header-brand h1 {
+            margin: 0;
+        }
+
+        .main-header .header-brand span {
+            display: block;
+        }
+
+        .main-header .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .main-header .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 5px;
+            min-width: 0;
+        }
+
+        .main-header .main-nav a {
+            white-space: nowrap;
+        }
+
+        .main-header .main-nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 7px;
+        }
+
+        .expense-page-container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 32px auto;
+        }
+
+        .expense-form-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 5px 22px rgba(0, 0, 0, 0.07);
+        }
+
+        .expense-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .expense-form-grid .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .expense-form-grid .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .expense-form-grid label {
+            font-weight: 600;
+        }
+
+        .expense-form-grid input,
+        .expense-form-grid select {
+            width: 100%;
+            box-sizing: border-box;
+            min-height: 44px;
+            padding: 11px 13px;
+            border: 1px solid #d5ddd8;
+            border-radius: 8px;
+            background: #fff;
+            font: inherit;
+        }
+
+        .expense-form-grid input:focus,
+        .expense-form-grid select:focus {
+            outline: 2px solid rgba(22, 115, 74, 0.18);
+            border-color: #16734a;
+        }
+
+        .expense-form-actions {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 1150px) {
+            .main-header .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 16px 0;
+            }
+
+            .main-header .main-nav {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-header .main-nav {
+                gap: 4px;
+            }
+
+            .main-header .main-nav a {
+                padding: 8px 9px;
+                font-size: 11px;
+            }
+
+            .expense-page-container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .expense-form-card {
+                padding: 18px;
+            }
+
+            .expense-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .expense-form-grid .full-width {
+                grid-column: auto;
+            }
+
+            .expense-form-actions {
+                flex-direction: column-reverse;
+            }
+
+            .expense-form-actions > a,
+            .expense-form-actions > button {
+                width: 100%;
+                box-sizing: border-box;
+                text-align: center;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 
 <body>
-
     <header class="main-header">
+        <div class="header-inner">
+            <a class="header-brand" href="{{ url_for('home') }}" aria-label="Poultry Farm Dashboard">
+                <div class="header-logo">
+                    <img src="{{ url_for('static', filename='images/farm.jpg') }}"
+                         alt="Poultry Farm">
+                </div>
+                <div>
+                    <h1>Poultry Farm</h1>
+                    <span>Management System</span>
+                </div>
+            </a>
 
-        <div class="header-brand">
-            <div class="header-logo">
-                <img src="{{ url_for('static', filename='images/farm.jpg') }}"
-                     alt="Poultry Farm">
-            </div>
-
-            <div>
-                <h1>Poultry Farm</h1>
-                <span>Management System</span>
-            </div>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="{{ url_for('home') }}">Dashboard</a>
+                <a href="{{ url_for('daily_entry') }}">Daily Entry</a>
+                <a href="{{ url_for('records') }}">Farm Records</a>
+                <a href="{{ url_for('monthly_records') }}">Monthly Records</a>
+                <a href="{{ url_for('analytics') }}">Analytics</a>
+                <a href="{{ url_for('chickens') }}">Chickens</a>
+                <a href="{{ url_for('expenses') }}" class="active" aria-current="page">Expenses</a>
+                <a href="{{ url_for('income') }}">Income</a>
+                <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
+                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+            </nav>
         </div>
-
-        <nav class="main-nav">
-
-            <a href="{{ url_for('home') }}">
-                Dashboard
-            </a>
-
-            <a href="{{ url_for('daily_entry') }}">
-                Daily Entry
-            </a>
-
-            <a href="{{ url_for('records') }}">
-                Records
-            </a>
-
-            <a href="{{ url_for('chickens') }}">
-                Chickens
-            </a>
-
-            <a href="{{ url_for('analytics') }}">
-                Analytics
-            </a>
-
-            <a href="{{ url_for('expenses') }}"
-               class="active">
-                Expenses
-            </a>
-
-            <a href="{{ url_for('logout') }}">
-                Logout
-            </a>
-
-        </nav>
-
     </header>
 
-
-    <main class="page-container">
-
+    <main class="page-container expense-page-container">
         <div class="page-heading">
-
             <div>
-                <span class="section-label">
-                    FARM FINANCE
-                </span>
-
+                <span class="section-label">FARM FINANCE</span>
                 <h2>Add Farm Expense</h2>
-
-                <p>
-                    Record feed, medicine, labour and other
-                    poultry farm expenses.
-                </p>
+                <p>Record feed, medicine, labour and other poultry farm expenses.</p>
             </div>
 
-            <a href="{{ url_for('expenses') }}"
-               class="secondary-btn">
+            <a href="{{ url_for('expenses') }}" class="secondary-btn">
                 ← Back to Expenses
             </a>
-
         </div>
 
-
-        <div class="form-card">
-
-            <form method="POST"
-                  action="{{ url_for('add_expense') }}">
-
-                <div class="form-grid">
-
+        <div class="form-card expense-form-card">
+            <form method="POST" action="{{ url_for('add_expense') }}">
+                <div class="form-grid expense-form-grid">
                     <div class="form-group">
-
-                        <label for="date">
-                            Date
-                        </label>
-
-                        <input
-                            type="date"
-                            id="date"
-                            name="date"
-                            required
-                        >
-
+                        <label for="date">Date</label>
+                        <input type="date" id="date" name="date" required>
                     </div>
 
-
                     <div class="form-group">
-
-                        <label for="category">
-                            Expense Category
-                        </label>
-
-                        <select
-                            id="category"
-                            name="category"
-                            required
-                        >
-
-                            <option value="">
-                                Select category
-                            </option>
-
-                            <option value="Feed">
-                                Feed
-                            </option>
-
-                            <option value="Medicine">
-                                Medicine
-                            </option>
-
-                            <option value="Labour">
-                                Labour
-                            </option>
-
-                            <option value="Electricity">
-                                Electricity
-                            </option>
-
-                            <option value="Water">
-                                Water
-                            </option>
-
-                            <option value="Transport">
-                                Transport
-                            </option>
-
-                            <option value="Chicks">
-                                Chicks
-                            </option>
-
-                            <option value="Equipment">
-                                Equipment
-                            </option>
-
-                            <option value="Maintenance">
-                                Maintenance
-                            </option>
-
-                            <option value="Other">
-                                Other
-                            </option>
-
+                        <label for="category">Expense Category</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select category</option>
+                            <option value="Feed">Feed</option>
+                            <option value="Medicine">Medicine</option>
+                            <option value="Labour">Labour</option>
+                            <option value="Electricity">Electricity</option>
+                            <option value="Water">Water</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Chicks">Chicks</option>
+                            <option value="Equipment">Equipment</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Other">Other</option>
                         </select>
-
                     </div>
-
 
                     <div class="form-group full-width">
-
-                        <label for="description">
-                            Description
-                        </label>
-
-                        <input
-                            type="text"
-                            id="description"
-                            name="description"
-                            placeholder="Example: 5 bags of poultry feed"
-                            maxlength="255"
-                        >
-
+                        <label for="description">Description</label>
+                        <input type="text"
+                               id="description"
+                               name="description"
+                               placeholder="Example: 5 bags of poultry feed"
+                               maxlength="255">
                     </div>
-
 
                     <div class="form-group">
-
-                        <label for="amount">
-                            Amount (₹)
-                        </label>
-
-                        <input
-                            type="number"
-                            id="amount"
-                            name="amount"
-                            placeholder="Enter amount"
-                            min="0.01"
-                            step="0.01"
-                            required
-                        >
-
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number"
+                               id="amount"
+                               name="amount"
+                               placeholder="Enter amount"
+                               min="0.01"
+                               step="0.01"
+                               required>
                     </div>
-
                 </div>
 
-
-                <div class="form-actions">
-
-                    <a href="{{ url_for('expenses') }}"
-                       class="secondary-btn">
-                        Cancel
-                    </a>
-
-                    <button
-                        type="submit"
-                        class="primary-btn"
-                    >
-                        Save Expense
-                    </button>
-
+                <div class="form-actions expense-form-actions">
+                    <a href="{{ url_for('expenses') }}" class="secondary-btn">Cancel</a>
+                    <button type="submit" class="primary-btn">Save Expense</button>
                 </div>
-
             </form>
-
         </div>
-
     </main>
 
-
     <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const dateInput = document.getElementById("date");
 
-        const dateInput =
-            document.getElementById("date");
+            if (dateInput && !dateInput.value) {
+                const now = new Date();
+                const localDate = new Date(
+                    now.getTime() - now.getTimezoneOffset() * 60000
+                ).toISOString().slice(0, 10);
 
-        if (dateInput) {
-
-            const today =
-                new Date().toISOString().split("T")[0];
-
-            dateInput.value = today;
-
-        }
-
+                dateInput.value = localDate;
+            }
+        });
     </script>
-
 </body>
-
 </html>

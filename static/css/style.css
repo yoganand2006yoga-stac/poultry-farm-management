@@ -7,7 +7,20 @@
 /* =========================================================
    RESET
    ========================================================= */
+    .download-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-top: 10px;
+    border-radius: 7px;
+    background: #174ea6;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
 
+.download-btn:hover {
+    background: #123b7a;
+}
 * {
     margin: 0;
     padding: 0;
@@ -3634,4 +3647,385 @@ main {
         flex-direction: column;
     }
 
+}
+
+/* =========================================================
+   SHARED NAVIGATION FIX — ALL MENU LINKS REMAIN AVAILABLE
+   ========================================================= */
+.main-header {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+}
+
+.main-header .header-inner {
+    width: min(96%, 1500px);
+    max-width: 1500px;
+    min-height: 76px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.main-header .brand {
+    flex: 0 0 auto;
+    gap: 9px;
+}
+
+.main-header .brand-image {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    overflow: hidden;
+}
+
+.main-header .brand-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.main-header .brand h1 {
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.main-header .brand span {
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.main-header .main-nav {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 3px;
+    min-width: 0;
+}
+
+.main-header .main-nav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: nowrap;
+    border-radius: 7px;
+}
+
+.main-header .main-nav a.active {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* On narrower laptop/tablet widths, place the brand above the full menu. */
+@media (max-width: 1250px) {
+    .main-header .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 0;
+    }
+
+    .main-header .main-nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .main-header .header-inner {
+        width: 94%;
+    }
+
+    .main-header .main-nav {
+        gap: 4px;
+    }
+
+    .main-header .main-nav a {
+        padding: 8px 9px;
+        font-size: 11px;
+    }
+}
+
+/* =========================================================
+   MONTHLY RECORDS PAGE
+   ========================================================= */
+.monthly-container {
+    width: 92%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 38px 0 50px;
+}
+
+.monthly-header {
+    margin-bottom: 24px;
+}
+
+.monthly-header .section-label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.monthly-header h2 {
+    margin: 0 0 8px;
+    color: #153d2b;
+    font-size: clamp(27px, 3vw, 36px);
+}
+
+.monthly-header p {
+    color: #6d7d74;
+    font-size: 14px;
+}
+
+.month-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e0e9e3;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(20, 60, 40, 0.06);
+}
+
+.month-filter .month-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 220px;
+}
+
+.month-filter label {
+    color: #40584b;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.month-filter input[type="month"] {
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d5e1d9;
+    border-radius: 8px;
+    background: #fafcfb;
+    color: #26352d;
+    font: inherit;
+}
+
+.month-filter button,
+.month-filter .download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 43px;
+    margin: 0;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: #16804e;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+.month-filter button:hover,
+.month-filter .download-btn:hover {
+    background: #0f663e;
+    transform: translateY(-1px);
+}
+
+.month-filter .download-btn {
+    background: #174ea6;
+}
+
+.month-filter .download-btn:hover {
+    background: #123b7a;
+}
+
+.monthly-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.monthly-summary-card {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e0e9e3;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(20, 60, 40, 0.06);
+}
+
+.monthly-summary-card p {
+    margin: 0 0 10px;
+    color: #6d7d74;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.monthly-summary-card h3 {
+    margin: 0;
+    color: #164c32;
+    font-size: clamp(22px, 2.4vw, 29px);
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.monthly-table-card {
+    margin-bottom: 26px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e0e9e3;
+    border-radius: 14px;
+    box-shadow: 0 5px 18px rgba(20, 60, 40, 0.06);
+}
+
+.monthly-table-heading {
+    padding: 22px 24px;
+    border-bottom: 1px solid #e6eee9;
+}
+
+.monthly-table-heading .section-label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.monthly-table-heading h2 {
+    color: #214b36;
+    font-size: 21px;
+}
+
+.monthly-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.monthly-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.monthly-table th {
+    padding: 14px 16px;
+    background: #f3f8f5;
+    color: #587064;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+.monthly-table td {
+    padding: 15px 16px;
+    color: #40574b;
+    font-size: 13px;
+    border-top: 1px solid #edf2ee;
+    white-space: nowrap;
+}
+
+.monthly-table tbody tr:hover {
+    background: #f7faf8;
+}
+
+.monthly-table .mortality-cell {
+    color: #b34a42;
+    font-weight: 700;
+}
+
+.monthly-table .live-cell {
+    color: #16804e;
+    font-weight: 700;
+}
+
+.monthly-empty-message {
+    padding: 48px 22px;
+    color: #78877f;
+    text-align: center;
+}
+
+.monthly-empty-message strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #244e39;
+    font-size: 18px;
+}
+
+@media (max-width: 850px) {
+    .monthly-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .monthly-container {
+        width: 94%;
+        padding-top: 26px;
+    }
+
+    .monthly-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .month-filter {
+        align-items: stretch;
+        flex-direction: column;
+        padding: 17px;
+    }
+
+    .month-filter .month-field {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .month-filter button,
+    .month-filter .download-btn {
+        width: 100%;
+    }
+
+    .monthly-table-heading {
+        padding: 18px;
+    }
+}
+/* Main navigation menu */
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+    background: #176b3a;
+}
+
+.main-nav a {
+    display: inline-block;
+    padding: 10px 14px;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    background: white;
+    color: #176b3a;
 }

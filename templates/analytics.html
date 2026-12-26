@@ -1,14 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Farm Analytics</title>
+    <title>Farm Analytics | Poultry Farm</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
@@ -16,11 +12,134 @@
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/analytics.css') }}">
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        .analytics-container {
+            max-width: 1400px;
+            margin: 25px auto;
+            padding: 20px;
+        }
+
+        .analytics-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .analytics-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .analytics-stat,
+        .chart-card,
+        .analytics-footer-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+        }
+
+        .analytics-stat span {
+            display: block;
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .analytics-stat strong {
+            display: block;
+            font-size: 27px;
+            color: #176b3a;
+            overflow-wrap: anywhere;
+        }
+
+        .chart-heading {
+            margin-bottom: 20px;
+        }
+
+        .chart-heading h2 {
+            margin-bottom: 8px;
+        }
+
+        .chart-heading p {
+            color: #666;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 320px;
+        }
+
+        .analytics-footer-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: #176b3a;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .primary-btn,
+        .view-btn {
+            display: inline-block;
+            padding: 11px 18px;
+            background: #176b3a;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .primary-btn:hover,
+        .view-btn:hover {
+            background: #10532c;
+        }
+
+        .empty-message {
+            padding: 20px;
+            text-align: center;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            .analytics-container {
+                padding: 10px;
+            }
+
+            .analytics-stat,
+            .chart-card,
+            .analytics-footer-card {
+                padding: 15px;
+            }
+
+            .analytics-stat strong {
+                font-size: 23px;
+            }
+
+            .chart-container {
+                height: 260px;
+            }
+        }
+    </style>
 </head>
 
-
 <body>
-
 
 <header class="main-header">
 
@@ -41,46 +160,29 @@
 
         </div>
 
+        <nav class="main-nav" aria-label="Main navigation">
 
-        <nav class="main-nav">
+            <a href="{{ url_for('home') }}">Dashboard</a>
 
-            <a href="{{ url_for('home') }}">
-                Dashboard
-            </a>
+            <a href="{{ url_for('daily_entry') }}">Daily Entry</a>
 
-            <a href="{{ url_for('daily_entry') }}">
-                Daily Entry
-            </a>
+            <a href="{{ url_for('records') }}">Farm Records</a>
 
-            <a href="{{ url_for('records') }}">
-                Farm Records
-            </a>
+            <a href="{{ url_for('monthly_records') }}">Monthly Records</a>
 
             <a href="{{ url_for('analytics') }}"
-               class="active">
-                Analytics
-            </a>
+               class="active"
+               aria-current="page">Analytics</a>
 
-            <a href="{{ url_for('chickens') }}">
-                Chickens
-            </a>
+            <a href="{{ url_for('chickens') }}">Chickens</a>
 
-            <a href="{{ url_for('expenses') }}">
-                Expenses
-            </a>
+            <a href="{{ url_for('expenses') }}">Expenses</a>
 
-            <a href="{{ url_for('income') }}">
-                Income
-            </a>
+            <a href="{{ url_for('income') }}">Income</a>
 
-            <a href="{{ url_for('profit_loss') }}">
-                Profit &amp; Loss
-            </a>
+            <a href="{{ url_for('profit_loss') }}">Profit &amp; Loss</a>
 
-            <a href="{{ url_for('logout') }}"
-               class="logout-btn">
-                Logout
-            </a>
+            <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
 
         </nav>
 
@@ -88,512 +190,330 @@
 
 </header>
 
-
-
 <main class="analytics-container">
 
-
-    <!-- ======================================================
-         HEADING
-         ====================================================== -->
+    <!-- PAGE HEADING -->
 
     <section class="analytics-heading">
 
         <div>
+            <span class="section-label">FARM PERFORMANCE</span>
 
-            <span class="section-label">
-                FARM PERFORMANCE
-            </span>
+            <h2>Farm Analytics</h2>
 
-            <h2>
-                Analytics
-            </h2>
-
-            <p>
-                Monitor your poultry farm performance.
-            </p>
-
+            <p>Monitor your poultry farm performance and daily records.</p>
         </div>
 
-
-        <a href="{{ url_for('daily_entry') }}"
-           class="primary-btn">
-
+        <a href="{{ url_for('daily_entry') }}" class="primary-btn">
             + Add Daily Entry
-
         </a>
 
     </section>
 
 
-
-    <!-- ======================================================
-         SUMMARY CARDS
-         ====================================================== -->
+    <!-- SUMMARY CARDS -->
 
     <section class="analytics-stats">
 
-
         <div class="analytics-stat">
-
             <span>TOTAL CHICKENS</span>
-
-            <strong>
-                {{ total_chickens }}
-            </strong>
-
-            <small>
-                Latest flock count
-            </small>
-
+            <strong>{{ total_chickens|default(0) }}</strong>
+            <small>Latest flock count</small>
         </div>
 
-
         <div class="analytics-stat">
-
             <span>LIVE CHICKENS</span>
-
-            <strong>
-                {{ live_chickens }}
-            </strong>
-
-            <small>
-                Currently active
-            </small>
-
+            <strong>{{ live_chickens|default(0) }}</strong>
+            <small>Currently active</small>
         </div>
 
-
         <div class="analytics-stat">
-
             <span>MORTALITY</span>
-
-            <strong>
-                {{ mortality }}
-            </strong>
-
-            <small>
-                Recorded mortality
-            </small>
-
+            <strong>{{ mortality|default(0) }}</strong>
+            <small>Latest recorded mortality</small>
         </div>
 
-
         <div class="analytics-stat">
-
             <span>TOTAL EGGS</span>
-
-            <strong>
-                {{ eggs }}
-            </strong>
-
-            <small>
-                Egg production
-            </small>
-
+            <strong>{{ eggs|default(0) }}</strong>
+            <small>Latest recorded egg production</small>
         </div>
-
 
         <div class="analytics-stat">
-
             <span>TOTAL FEED</span>
-
-            <strong>
-                {{ "%.2f"|format(feed) }}
-            </strong>
-
-            <small>
-                kg consumed
-            </small>
-
+            <strong>{{ "%.2f"|format(feed|default(0)|float) }}</strong>
+            <small>Latest recorded feed in kg</small>
         </div>
-
 
     </section>
 
 
-
-    <!-- ======================================================
-         CHICKEN POPULATION
-         ====================================================== -->
+    <!-- CHICKEN POPULATION -->
 
     <section class="chart-card">
 
         <div class="chart-heading">
-
-            <span class="section-label">
-                FLOCK ANALYSIS
-            </span>
-
-            <h2>
-                Chicken Population
-            </h2>
-
-            <p>
-                Total chickens and live chickens.
-            </p>
-
+            <span class="section-label">FLOCK ANALYSIS</span>
+            <h2>Chicken Population</h2>
+            <p>Total chickens and live chickens recorded over time.</p>
         </div>
 
+        {% if dates %}
 
-        <div class="simple-chart">
-
-            <div class="chart-y-axis">
-
-                <span>100%</span>
-                <span>75%</span>
-                <span>50%</span>
-                <span>25%</span>
-                <span>0%</span>
-
-            </div>
-
-
-            <div class="chart-area">
-
-                <div class="grid-line line-1"></div>
-                <div class="grid-line line-2"></div>
-                <div class="grid-line line-3"></div>
-                <div class="grid-line line-4"></div>
-                <div class="grid-line line-5"></div>
-
-
-                <div class="bars">
-
-                    {% for i in range(total_chickens_data|length) %}
-
-                        <div class="bar-group">
-
-                            <div class="bar total-bar"
-                                 style="height: {{ ((total_chickens_data[i] / (total_chickens if total_chickens > 0 else 1)) * 100)|round }}%;">
-                            </div>
-
-                            <div class="bar live-bar"
-                                 style="height: {{ ((live_chickens_data[i] / (total_chickens if total_chickens > 0 else 1)) * 100)|round }}%;">
-                            </div>
-
-                            <span class="bar-label">
-                                {{ dates[i] }}
-                            </span>
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
+        <div class="chart-container">
+            <canvas id="populationChart"></canvas>
         </div>
 
+        {% else %}
 
-        <div class="chart-legend">
-
-            <span>
-                <i class="legend-total"></i>
-                Total Chickens
-            </span>
-
-            <span>
-                <i class="legend-live"></i>
-                Live Chickens
-            </span>
-
+        <div class="empty-message">
+            No chicken population records available yet.
         </div>
+
+        {% endif %}
 
     </section>
 
 
-
-    <!-- ======================================================
-         MORTALITY
-         ====================================================== -->
+    <!-- MORTALITY CHART -->
 
     <section class="chart-card">
 
         <div class="chart-heading">
-
-            <span class="section-label">
-                HEALTH ANALYSIS
-            </span>
-
-            <h2>
-                Mortality Trend
-            </h2>
-
-            <p>
-                Mortality recorded in each farm entry.
-            </p>
-
+            <span class="section-label">HEALTH ANALYSIS</span>
+            <h2>Mortality Trend</h2>
+            <p>Recorded mortality for each farm entry.</p>
         </div>
 
+        {% if dates %}
 
-        <div class="simple-chart">
-
-            <div class="chart-y-axis">
-
-                <span>100%</span>
-                <span>75%</span>
-                <span>50%</span>
-                <span>25%</span>
-                <span>0%</span>
-
-            </div>
-
-
-            <div class="chart-area">
-
-                <div class="grid-line line-1"></div>
-                <div class="grid-line line-2"></div>
-                <div class="grid-line line-3"></div>
-                <div class="grid-line line-4"></div>
-                <div class="grid-line line-5"></div>
-
-
-                <div class="bars">
-
-                    {% set max_mortality =
-                        mortality_data|max
-                        if mortality_data
-                        else 1
-                    %}
-
-                    {% if max_mortality == 0 %}
-                        {% set max_mortality = 1 %}
-                    {% endif %}
-
-
-                    {% for i in range(mortality_data|length) %}
-
-                        <div class="bar-group">
-
-                            <div class="bar mortality-bar"
-                                 style="height: {{ ((mortality_data[i] / max_mortality) * 100)|round }}%;">
-                            </div>
-
-                            <span class="bar-label">
-                                {{ dates[i] }}
-                            </span>
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
+        <div class="chart-container">
+            <canvas id="mortalityChart"></canvas>
         </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            No mortality records available yet.
+        </div>
+
+        {% endif %}
 
     </section>
 
 
-
-    <!-- ======================================================
-         EGG PRODUCTION
-         ====================================================== -->
+    <!-- EGG PRODUCTION -->
 
     <section class="chart-card">
 
         <div class="chart-heading">
-
-            <span class="section-label">
-                PRODUCTION
-            </span>
-
-            <h2>
-                Egg Production
-            </h2>
-
-            <p>
-                Egg production for every recorded entry.
-            </p>
-
+            <span class="section-label">PRODUCTION</span>
+            <h2>Egg Production</h2>
+            <p>Egg production for each recorded entry.</p>
         </div>
 
+        {% if dates %}
 
-        <div class="simple-chart">
-
-            <div class="chart-y-axis">
-
-                <span>100%</span>
-                <span>75%</span>
-                <span>50%</span>
-                <span>25%</span>
-                <span>0%</span>
-
-            </div>
-
-
-            <div class="chart-area">
-
-                <div class="grid-line line-1"></div>
-                <div class="grid-line line-2"></div>
-                <div class="grid-line line-3"></div>
-                <div class="grid-line line-4"></div>
-                <div class="grid-line line-5"></div>
-
-
-                <div class="bars">
-
-                    {% set max_eggs =
-                        eggs_data|max
-                        if eggs_data
-                        else 1
-                    %}
-
-                    {% if max_eggs == 0 %}
-                        {% set max_eggs = 1 %}
-                    {% endif %}
-
-
-                    {% for i in range(eggs_data|length) %}
-
-                        <div class="bar-group">
-
-                            <div class="bar eggs-bar"
-                                 style="height: {{ ((eggs_data[i] / max_eggs) * 100)|round }}%;">
-                            </div>
-
-                            <span class="bar-label">
-                                {{ dates[i] }}
-                            </span>
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
+        <div class="chart-container">
+            <canvas id="eggsChart"></canvas>
         </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            No egg production records available yet.
+        </div>
+
+        {% endif %}
 
     </section>
 
 
-
-    <!-- ======================================================
-         FEED CONSUMPTION
-         ====================================================== -->
+    <!-- FEED CONSUMPTION -->
 
     <section class="chart-card">
 
         <div class="chart-heading">
-
-            <span class="section-label">
-                FEED MANAGEMENT
-            </span>
-
-            <h2>
-                Feed Consumption
-            </h2>
-
-            <p>
-                Feed consumed during each farm entry.
-            </p>
-
+            <span class="section-label">FEED MANAGEMENT</span>
+            <h2>Feed Consumption</h2>
+            <p>Feed consumed during each farm entry.</p>
         </div>
 
+        {% if dates %}
 
-        <div class="simple-chart">
-
-            <div class="chart-y-axis">
-
-                <span>100%</span>
-                <span>75%</span>
-                <span>50%</span>
-                <span>25%</span>
-                <span>0%</span>
-
-            </div>
-
-
-            <div class="chart-area">
-
-                <div class="grid-line line-1"></div>
-                <div class="grid-line line-2"></div>
-                <div class="grid-line line-3"></div>
-                <div class="grid-line line-4"></div>
-                <div class="grid-line line-5"></div>
-
-
-                <div class="bars">
-
-                    {% set max_feed =
-                        feed_data|max
-                        if feed_data
-                        else 1
-                    %}
-
-                    {% if max_feed == 0 %}
-                        {% set max_feed = 1 %}
-                    {% endif %}
-
-
-                    {% for i in range(feed_data|length) %}
-
-                        <div class="bar-group">
-
-                            <div class="bar feed-bar"
-                                 style="height: {{ ((feed_data[i] / max_feed) * 100)|round }}%;">
-                            </div>
-
-                            <span class="bar-label">
-                                {{ dates[i] }}
-                            </span>
-
-                        </div>
-
-                    {% endfor %}
-
-                </div>
-
-            </div>
-
+        <div class="chart-container">
+            <canvas id="feedChart"></canvas>
         </div>
+
+        {% else %}
+
+        <div class="empty-message">
+            No feed consumption records available yet.
+        </div>
+
+        {% endif %}
 
     </section>
 
 
-
-    <!-- ======================================================
-         DATA SUMMARY
-         ====================================================== -->
+    <!-- DATA SUMMARY -->
 
     <section class="analytics-footer-card">
 
         <div>
+            <span class="section-label">DATA SUMMARY</span>
 
-            <span class="section-label">
-                DATA SUMMARY
-            </span>
-
-            <h2>
-                {{ records|length }} Farm Records
-            </h2>
+            <h2>{{ records|length }} Farm Records</h2>
 
             <p>
-                Analytics are generated automatically
-                from your daily farm records.
+                Analytics are generated from your daily farm records.
             </p>
-
         </div>
 
-
-        <a href="{{ url_for('records') }}"
-           class="view-btn">
-
+        <a href="{{ url_for('records') }}" class="view-btn">
             View Farm Records
-
         </a>
 
     </section>
 
-
 </main>
 
 
-</body>
+<script>
+    // Data comes from the analytics() route in app.py.
 
+    const dates = {{ dates|default([])|tojson }};
+
+    const totalChickens = {{ total_chickens_data|default([])|tojson }};
+
+    const liveChickens = {{ live_chickens_data|default([])|tojson }};
+
+    const mortalityData = {{ mortality_data|default([])|tojson }};
+
+    const eggsData = {{ eggs_data|default([])|tojson }};
+
+    const feedData = {{ feed_data|default([])|tojson }};
+
+
+    // Common chart configuration.
+
+    function createFarmChart(canvasId, label, values, chartType) {
+
+        const canvas = document.getElementById(canvasId);
+
+        if (!canvas) {
+            return;
+        }
+
+        new Chart(canvas, {
+
+            type: chartType,
+
+            data: {
+                labels: dates,
+
+                datasets: [{
+                    label: label,
+                    data: values.map(value => Number(value) || 0),
+                    tension: 0.25,
+                    borderWidth: 2,
+                    fill: false
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                interaction: {
+                    intersect: false,
+                    mode: "index"
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    },
+
+                    x: {
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 0
+                        }
+                    }
+                },
+
+                plugins: {
+                    legend: {
+                        display: true
+                    },
+
+                    tooltip: {
+                        enabled: true
+                    }
+                }
+            }
+
+        });
+    }
+
+
+    // Draw the four charts.
+
+    createFarmChart(
+        "populationChart",
+        "Total Chickens",
+        totalChickens,
+        "line"
+    );
+
+    createFarmChart(
+        "mortalityChart",
+        "Mortality",
+        mortalityData,
+        "bar"
+    );
+
+    createFarmChart(
+        "eggsChart",
+        "Egg Production",
+        eggsData,
+        "bar"
+    );
+
+    createFarmChart(
+        "feedChart",
+        "Feed Consumption (kg)",
+        feedData,
+        "line"
+    );
+
+
+    // Add live chickens to the population chart.
+
+    const populationCanvas = document.getElementById("populationChart");
+
+    if (populationCanvas && window.Chart) {
+
+        const existingChart = Chart.getChart(populationCanvas);
+
+        if (existingChart) {
+
+            existingChart.data.datasets.push({
+                label: "Live Chickens",
+                data: liveChickens.map(value => Number(value) || 0),
+                tension: 0.25,
+                borderWidth: 2,
+                fill: false
+            });
+
+            existingChart.update();
+
+        }
+
+    }
+
+</script>
+
+</body>
 </html>
